@@ -1,0 +1,42 @@
+[
+    {
+        "Name":  "eouting",
+        "N":  4
+    },
+    {
+        "Name":  "eouting-supabase-migration-backup",
+        "N":  2
+    },
+    {
+        "Name":  "iQuailCount",
+        "N":  1
+    },
+    {
+        "Name":  "SPKM",
+        "N":  16
+    },
+    {
+        "Name":  "SPKM_LIVE_FIX",
+        "N":  14
+    },
+    {
+        "Name":  "SSPK ADMIN",
+        "N":  1
+    },
+    {
+        "Name":  "STPU Admin",
+        "N":  2
+    },
+    {
+        "Name":  "UPKK",
+        "N":  18
+    },
+    {
+        "Name":  "UPKK-Part7C-QA",
+        "N":  18
+    },
+    {
+        "Name":  "UPKK-Part7D-QA",
+        "N":  27
+    }
+]

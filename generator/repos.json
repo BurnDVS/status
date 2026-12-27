@@ -1,0 +1,187 @@
+[
+    {
+        "rel":  "eRPK\\erpkapp",
+        "repo":  "skmpoltritu/erpkapp",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\asth",
+        "repo":  "itumelaka/asth",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\dvsgsicalc",
+        "repo":  "itumelaka/dvsgsicalc",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\eouting",
+        "repo":  "itumelaka/eouting",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\eselenggaraitu",
+        "repo":  "itumelaka/eselenggaraitu",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\eslotitu",
+        "repo":  "itumelaka/eslotitu",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\eticketitu",
+        "repo":  "itumelaka/eticketitu",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\itucheckinn",
+        "repo":  "itumelaka/itucheckinn",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\itueAccess",
+        "repo":  "itumelaka/itueAccess",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\ituestor",
+        "repo":  "itumelaka/ituestor",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\itusurv",
+        "repo":  "itumelaka/itusurv",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\jamsolat",
+        "repo":  "itumelaka/jamsolat",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\kajianpuyuh",
+        "repo":  "itumelaka/kajianpuyuh",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\netmon",
+        "repo":  "itumelaka/netmon",
+        "private":  false
+    },
+    {
+        "rel":  "ITU\\timbangpuyuh",
+        "repo":  "spdlitu/timbangpuyuh",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\championship",
+        "repo":  "kevitu/championship",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\generasisunnah",
+        "repo":  "shafielegacy/generasisunnah",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\hutangara",
+        "repo":  "BurnDVS/hutangara",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\legasiakhir",
+        "repo":  "shafielegacy/legasiakhir",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\sleventhub",
+        "repo":  "shafielegacy/sleventhub",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\stravastrike",
+        "repo":  "kevitu/stravastrike",
+        "private":  false
+    },
+    {
+        "rel":  "Lain\\tahlilramadhan",
+        "repo":  "shafielegacy/tahlilramadhan",
+        "private":  false
+    },
+    {
+        "rel":  "LAPPS\\ai",
+        "repo":  "lappsdvs/ai",
+        "private":  false
+    },
+    {
+        "rel":  "LAPPS\\lapps",
+        "repo":  "lappsdvs/lapps",
+        "private":  false
+    },
+    {
+        "rel":  "LAPPS\\testlapps1",
+        "repo":  "lappsdvs/testlapps1",
+        "private":  false
+    },
+    {
+        "rel":  "LAPPS\\voteagm",
+        "repo":  "lappsdvs/voteagm",
+        "private":  false
+    },
+    {
+        "rel":  "SPDK\\pages",
+        "repo":  "kursusitu/spdk",
+        "private":  false
+    },
+    {
+        "rel":  "SPKM\\laman",
+        "repo":  "shafielegacy/SPKM",
+        "private":  false
+    },
+    {
+        "rel":  "SSPK\\admin",
+        "repo":  "BurnDVS/sspkadmin",
+        "private":  true
+    },
+    {
+        "rel":  "SSPK\\kursus",
+        "repo":  "BurnDVS/sspk-kursus-unggas",
+        "private":  true
+    },
+    {
+        "rel":  "SSPK\\public-assets",
+        "repo":  "BurnDVS/sspk-public-assets",
+        "private":  false
+    },
+    {
+        "rel":  "STPU\\admin",
+        "repo":  "STPUitu/admin",
+        "private":  false
+    },
+    {
+        "rel":  "STPU\\daftar",
+        "repo":  "STPUitu/daftar",
+        "private":  false
+    },
+    {
+        "rel":  "STPU\\main",
+        "repo":  "STPUitu/main",
+        "private":  false
+    },
+    {
+        "rel":  "STPU\\STPU",
+        "repo":  "BurnDVS/STPU",
+        "private":  true
+    },
+    {
+        "rel":  "STPU\\tempah",
+        "repo":  "STPUitu/tempah",
+        "private":  false
+    },
+    {
+        "rel":  "UPKK",
+        "repo":  "shafielegacy/UPKK",
+        "private":  false
+    }
+]
