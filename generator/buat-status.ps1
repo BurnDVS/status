@@ -94,12 +94,6 @@ foreach ($g in $groups) {
   [void]$sb.Append('</table></section>')
 }
 
-$olds = @(Get-Content (Join-Path $PSScriptRoot 'oldwork.json') -Raw | ConvertFrom-Json | ForEach-Object { $_ })
-if ($olds.Count) {
-  [void]$sb.Append("<h2>Kerja lama yang belum naik GitHub</h2><p class='muted'>Rekod tetap dari PC rumah (27 Dis 2026). Semak dulu sebelum push.</p><table><tr><th>Folder</th><th>Commit</th></tr>")
-  foreach ($o in ($olds | Sort-Object N -Descending)) { [void]$sb.Append("<tr><td>$(Esc $o.Name)</td><td>$($o.N)</td></tr>") }
-  [void]$sb.Append('</table>')
-}
 [void]$sb.Append(@'
 <script>
 function ago(t){var s=(Date.now()-new Date(t))/1000;if(s<60)return Math.max(0,Math.floor(s))+' saat lepas';if(s<3600)return Math.floor(s/60)+' minit lepas';if(s<86400)return Math.floor(s/3600)+' jam lepas';return Math.floor(s/86400)+' hari lepas'}

@@ -85,11 +85,6 @@
         "private":  false
     },
     {
-        "rel":  "Lain\\hutangara",
-        "repo":  "BurnDVS/hutangara",
-        "private":  false
-    },
-    {
         "rel":  "Lain\\legasiakhir",
         "repo":  "shafielegacy/legasiakhir",
         "private":  false
