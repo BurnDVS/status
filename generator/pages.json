@@ -1,4 +1,5 @@
 {
+    "ITU\\itueAccess":  "https://itu-access.itumelaka.workers.dev",
     "eRPK\\erpkapp":  "https://skmpoltritu.github.io/erpkapp/",
     "ITU\\asth":  "https://itumelaka.github.io/asth/",
     "ITU\\dvsgsicalc":  "https://itumelaka.github.io/dvsgsicalc/",
@@ -16,7 +17,6 @@
     "Lain\\championship":  "https://kevitu.github.io/championship/",
     "Lain\\generasisunnah":  "https://shafielegacy.github.io/generasisunnah/",
     "Lain\\legasiakhir":  "https://shafielegacy.github.io/legasiakhir/",
-    "Lain\\sleventhub":  "https://shafielegacy.github.io/sleventhub/",
     "Lain\\stravastrike":  "https://kevitu.github.io/stravastrike/",
     "Lain\\tahlilramadhan":  "https://shafielegacy.github.io/tahlilramadhan/",
     "LAPPS\\ai":  "https://lappsdvs.github.io/ai/",

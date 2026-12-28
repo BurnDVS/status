@@ -60,7 +60,7 @@ table{width:100%;border-collapse:separate;border-spacing:0;background:#fffffff0;
 td,th{padding:11px 12px;text-align:left;border-bottom:2px dashed #e6defa;font-size:14px;vertical-align:top}th{background:#f3eeff;color:#6a3df0}tr:last-child td{border-bottom:0}tr:hover td{background:#fff5d6}
 td:nth-child(-n+4),th:nth-child(-n+4){white-space:nowrap}td:nth-child(5){overflow-wrap:anywhere}
 .tag{display:inline-block;border-radius:30px;padding:3px 13px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:inset 0 -3px 5px #0002,inset 0 3px 5px #fff9,0 4px 8px #6a4b9930}
-.Aktif{background:#8ee8a8;color:#14532d}.Senyap{background:#ffd166;color:#6b4400}.Lama,.Kosong{background:#d9d4e8;color:#4b4466}.warn{color:#c2410c;font-weight:600}
+.Aktif{background:#8ee8a8;color:#14532d}.Senyap{background:#ffd166;color:#6b4400}.Lama,.Kosong{background:#d9d4e8;color:#4b4466}.warn{color:#c2410c;font-weight:600}tr.kelabu td{filter:grayscale(1);opacity:.45}
 .bar{height:9px;border-radius:9px;background:linear-gradient(90deg,#ff7aa8,#8b6bff);box-shadow:inset 0 -2px 3px #0003,inset 0 2px 3px #fff8;margin-top:5px;animation:grow 1s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#22c55e;margin-right:9px;animation:pulse 1.6s infinite}.off .dot{background:#f59e0b;animation:none}@keyframes pulse{0%{box-shadow:0 0 0 0 #22c55eaa}100%{box-shadow:0 0 0 11px #22c55e00}}
 #feed div{display:flex;gap:14px;border-radius:22px;padding:12px 18px;margin:11px 0;font-size:14px;background:#ffdbe9;box-shadow:inset 0 -6px 10px #7a4b8a2b,inset 0 6px 10px #fff,0 10px 16px #6a4b992b;animation:in .6s cubic-bezier(.3,1.6,.5,1) both}
@@ -71,8 +71,9 @@ input{width:100%;padding:14px 22px;margin-top:24px;border:0;outline:0;border-rad
 </style></head><body>
 '@)
 [void]$sb.Append("<h1><img src='icon-192.png' alt='' width='46' height='46' style='vertical-align:middle;margin-right:12px' onerror='this.remove()'>Status Projek Burn</h1><div id='live' data-gen='$(Iso (Get-Date))'><span class='dot'></span><span id='livetxt'></span></div>")
+$live = @($rows | Where-Object Site)   # hanya projek yang page boleh dibuka dikira
 [void]$sb.Append('<div class="cards">')
-foreach ($c in @(@('Jumlah projek', @($rows).Count), @('Aktif (30 hari)', @($rows | Where-Object State -eq 'Aktif').Count), @('Senyap (31-90 hari)', @($rows | Where-Object State -eq 'Senyap').Count), @('Lama / kosong', @($rows | Where-Object { $_.State -in 'Lama','Kosong' }).Count), @('Commit 30 hari', ($rows | Measure-Object Month -Sum).Sum))) { [void]$sb.Append("<div class='card'><b class='num'>$($c[1])</b><span class='muted'>$($c[0])</span></div>") }
+foreach ($c in @(@('Jumlah projek', $live.Count), @('Aktif (30 hari)', @($live | Where-Object State -eq 'Aktif').Count), @('Senyap (31-90 hari)', @($live | Where-Object State -eq 'Senyap').Count), @('Lama / kosong', @($live | Where-Object { $_.State -in 'Lama','Kosong' }).Count), @('Commit 30 hari', ($rows | Measure-Object Month -Sum).Sum))) { [void]$sb.Append("<div class='card'><b class='num'>$($c[1])</b><span class='muted'>$($c[0])</span></div>") }
 [void]$sb.Append("</div><h2>Aktiviti terkini</h2><div id='feed'>")
 $i = 0
 foreach ($f in ($feed | Sort-Object Date -Descending | Select-Object -First 8)) { [void]$sb.Append("<div style='animation-delay:$($i * 90)ms'><span class='ago' data-t='$(Iso $f.Date)'></span><b>$(if ($f.Site) { "<a href='$(Esc $f.Site)' target='_blank'>$(Esc $f.Where)</a>" } else { Esc $f.Where })</b><span>$(Esc $f.Msg)</span></div>"); $i++ }
@@ -80,7 +81,7 @@ foreach ($f in ($feed | Sort-Object Date -Descending | Select-Object -First 8)) 
 
 $groups = $rows | Group-Object Group | Sort-Object @{ Expression = { ($_.Group | Measure-Object Date -Maximum).Maximum }; Descending = $true }
 foreach ($g in $groups) {
-  [void]$sb.Append("<section><h2>$(Esc $g.Name) <small>($($g.Count))</small></h2><table><tr><th>Projek</th><th>Status</th><th>Akhir</th><th>30 hari</th><th>Penerangan</th><th>Perhatian</th></tr>")
+  [void]$sb.Append("<section><h2>$(Esc $g.Name) <small>($(@($g.Group | Where-Object Site).Count))</small></h2><table><tr><th>Projek</th><th>Status</th><th>Akhir</th><th>30 hari</th><th>Penerangan</th><th>Perhatian</th></tr>")
   foreach ($x in ($g.Group | Sort-Object Date -Descending)) {
     $note = @()
     if ($x.Behind) { $note += "$($x.Behind) commit baru kat GitHub, belum pull" }
@@ -89,7 +90,7 @@ foreach ($g in $groups) {
     if (-not $x.FetchOk) { $note += 'tak dapat semak GitHub' }
     $d = if ($x.Date) { "<span class='ago' data-t='$(Iso $x.Date)' title='$($x.Date.ToString('dd/MM/yyyy HH:mm'))'></span>" } else { '-' }
     $bar = if ($x.Month) { "<div class='bar' style='width:$([math]::Max(4, [int](60 * $x.Month / $max)))px'></div>" } else { '' }
-    [void]$sb.Append("<tr><td>$(if ($x.Site) { "<a href='$(Esc $x.Site)' target='_blank'>$(Esc $x.Name) &#8599;</a>" } else { "<b>$(Esc $x.Name)</b><br><small>tiada page</small>" })</td><td><span class='tag $($x.State)'>$($x.State)</span></td><td>$d</td><td>$($x.Month)$bar</td><td>$(Esc $descs.$($x.Rel))</td><td class='warn'>$(Esc ($note -join '; '))</td></tr>")
+    [void]$sb.Append("<tr$(if (-not $x.Site) { ' class=''kelabu''' })><td>$(if ($x.Site) { "<a href='$(Esc $x.Site)' target='_blank'>$(Esc $x.Name) &#8599;</a>" } else { "<b>$(Esc $x.Name)</b><br><small>$(if ($x.Rel -eq 'Lain\sleventhub') { 'belum page sebenar' } else { 'tiada page' })</small>" })</td><td><span class='tag $($x.State)'>$($x.State)</span></td><td>$d</td><td>$($x.Month)$bar</td><td>$(Esc $descs.$($x.Rel))</td><td class='warn'>$(Esc ($note -join '; '))</td></tr>")
   }
   [void]$sb.Append('</table></section>')
 }
