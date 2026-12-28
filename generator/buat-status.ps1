@@ -13,6 +13,7 @@ $repos = Get-ChildItem -LiteralPath $root -Directory | Where-Object Name -notlik
 $pf = Join-Path $PSScriptRoot 'pages.json'
 if (-not (Test-Path $pf) -or ((Get-Date) - (Get-Item $pf).LastWriteTime).TotalHours -gt 24) { & (Join-Path $PSScriptRoot 'pages.ps1') }
 $pages = Get-Content $pf -Raw | ConvertFrom-Json
+$descs = Get-Content (Join-Path $PSScriptRoot 'desc.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $feed = New-Object System.Collections.ArrayList
 $abaikan = @(Get-Content (Join-Path $PSScriptRoot 'abaikan.txt') -ErrorAction SilentlyContinue)
 $rows = foreach ($r in ($repos | Where-Object { $abaikan -notcontains $_.FullName.Substring($root.Length + 1) })) {
@@ -36,7 +37,7 @@ $rows = foreach ($r in ($repos | Where-Object { $abaikan -notcontains $_.FullNam
   $url = ([string](git -C $p remote get-url origin 2>$null)) -replace '\.git$', ''
   $age = if ($date) { [int]((Get-Date) - $date).TotalDays } else { $null }
   $state = if (-not $date) { 'Kosong' } elseif ($age -le 30) { 'Aktif' } elseif ($age -le 90) { 'Senyap' } else { 'Lama' }
-  [pscustomobject]@{ Group=$group; Name=$r.Name; Date=$date; Msg=$msg; Month=$month; Behind=[int]$behind; Ahead=[int]$ahead; Dirty=$dirty; Url=$url; Site=$pages.$rel; State=$state; FetchOk=$fetchOk }
+  [pscustomobject]@{ Rel=$rel; Group=$group; Name=$r.Name; Date=$date; Msg=$msg; Month=$month; Behind=[int]$behind; Ahead=[int]$ahead; Dirty=$dirty; Url=$url; Site=$pages.$rel; State=$state; FetchOk=$fetchOk }
 }
 $max = [math]::Max(1, ($rows | Measure-Object Month -Maximum).Maximum)
 
@@ -79,7 +80,7 @@ foreach ($f in ($feed | Sort-Object Date -Descending | Select-Object -First 8)) 
 
 $groups = $rows | Group-Object Group | Sort-Object @{ Expression = { ($_.Group | Measure-Object Date -Maximum).Maximum }; Descending = $true }
 foreach ($g in $groups) {
-  [void]$sb.Append("<section><h2>$(Esc $g.Name) <small>($($g.Count))</small></h2><table><tr><th>Projek</th><th>Status</th><th>Akhir</th><th>30 hari</th><th>Perubahan terakhir</th><th>Perhatian</th></tr>")
+  [void]$sb.Append("<section><h2>$(Esc $g.Name) <small>($($g.Count))</small></h2><table><tr><th>Projek</th><th>Status</th><th>Akhir</th><th>30 hari</th><th>Penerangan</th><th>Perhatian</th></tr>")
   foreach ($x in ($g.Group | Sort-Object Date -Descending)) {
     $note = @()
     if ($x.Behind) { $note += "$($x.Behind) commit baru kat GitHub, belum pull" }
@@ -88,7 +89,7 @@ foreach ($g in $groups) {
     if (-not $x.FetchOk) { $note += 'tak dapat semak GitHub' }
     $d = if ($x.Date) { "<span class='ago' data-t='$(Iso $x.Date)' title='$($x.Date.ToString('dd/MM/yyyy HH:mm'))'></span>" } else { '-' }
     $bar = if ($x.Month) { "<div class='bar' style='width:$([math]::Max(4, [int](60 * $x.Month / $max)))px'></div>" } else { '' }
-    [void]$sb.Append("<tr><td>$(if ($x.Site) { "<a href='$(Esc $x.Site)' target='_blank'>$(Esc $x.Name) &#8599;</a>" } else { "<b>$(Esc $x.Name)</b><br><small>tiada page</small>" })</td><td><span class='tag $($x.State)'>$($x.State)</span></td><td>$d</td><td>$($x.Month)$bar</td><td>$(Esc $x.Msg)</td><td class='warn'>$(Esc ($note -join '; '))</td></tr>")
+    [void]$sb.Append("<tr><td>$(if ($x.Site) { "<a href='$(Esc $x.Site)' target='_blank'>$(Esc $x.Name) &#8599;</a>" } else { "<b>$(Esc $x.Name)</b><br><small>tiada page</small>" })</td><td><span class='tag $($x.State)'>$($x.State)</span></td><td>$d</td><td>$($x.Month)$bar</td><td>$(Esc $descs.$($x.Rel))</td><td class='warn'>$(Esc ($note -join '; '))</td></tr>")
   }
   [void]$sb.Append('</table></section>')
 }
